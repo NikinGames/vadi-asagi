@@ -1,7 +1,7 @@
 // Basılan malzemeler. Tepkiler referans videolardan kare kare ölçüldü (referans-videolar/ANALIZ.md).
 // Blok uzayı: üst yüz y=0, genişlik W (x), derinlik D (z). Kedi (px,pz) noktasına basar.
 import * as THREE from 'three';
-import { clamp, mix, ss, rast, boyaM } from './boya.js?v=12291159';
+import { clamp, mix, ss, rast, boyaM } from './boya.js?v=12291703';
 
 const W = 11.2, D = 5.5, PI2 = Math.PI * 2;
 export const MALZEME = {

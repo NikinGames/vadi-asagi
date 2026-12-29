@@ -2,9 +2,9 @@
 // Her bölge 30 düzlük + 44 parkur; parkurun altı boşluk. Bölge sırası: vadi, nehir, tünel, kanyon, uçurum.
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from './three/examples/jsm/geometries/RoundedBoxGeometry.js';
-import { kediYap } from './kedi.js?v=12291159';
-import { malzemeKur, MALZEME } from './malzeme.js?v=12291159';
-import { PALET, clamp, mix, ss, rast, gur, GL, ORTAK, fircaT, zaman, kediP, boyaM, gokYap, vadiYap, yaprakT, yaprakGolge, tacYap, sonYap } from './boya.js?v=12291159';
+import { kediYap } from './kedi.js?v=12291703';
+import { malzemeKur, MALZEME } from './malzeme.js?v=12291703';
+import { PALET, clamp, mix, ss, rast, gur, GL, ORTAK, fircaT, zaman, kediP, boyaM, gokYap, vadiYap, yaprakT, yaprakGolge, tacYap, sonYap } from './boya.js?v=12291703';
 
 const AYAR = { hiz: 11, yercekimi: 80, bolum: 74, duz: 30, basamak: 8, yuk: 2.1, en: 5.5, enDuz: 11, kayma: 9, parca: 37 };
 const V = (x, y, z) => new THREE.Vector3(x, y, z);

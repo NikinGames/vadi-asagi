@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Vadi Aşağı (bunny hop)</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#8fd0f5;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overscroll-behavior:none;font:700 18px "Trebuchet MS",system-ui,sans-serif;color:#234}
+canvas{display:block}
+#ust{position:fixed;left:0;right:0;top:max(14px,env(safe-area-inset-top));text-align:center;font-size:30px;color:#fff;text-shadow:0 2px 6px #1d4a6699;pointer-events:none}
+#ust span{padding:0}#ust{width:max-content;margin:auto;padding:5px 20px;border-radius:18px;background:#1d4a6680}#ust small{display:block;font-size:14px}
+#bas{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 20px max(9vh,30px);box-sizing:border-box}
+#bas button{width:min(340px,86vw);min-height:78px;border:0;border-radius:22px;font:inherit;font-size:23px;color:#fff;background:#3f9a4a;box-shadow:0 5px 0 #2a6d34;cursor:pointer}
+#bas button+button{background:#e07a3c;box-shadow:0 5px 0 #a9521f}
+#bas small{display:block;font-size:14px;font-weight:400;margin-top:3px}
+#halka{position:fixed;width:110px;height:110px;margin:-55px;border-radius:50%;border:3px solid #ffffff90;background:#ffffff25;display:none;pointer-events:none}
+#halka i{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:#ffffffc0}
+#bolum{position:fixed;left:0;right:0;top:24%;text-align:center;font-size:26px;color:#fff;text-shadow:0 2px 10px #1d3a5acc;opacity:0;pointer-events:none}#bolum b{display:block;font-size:clamp(44px,11vw,76px);line-height:1.05}#bolum.goster{animation:bg 3.4s ease-out}@keyframes bg{0%{opacity:0;transform:scale(.8)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}
+#bas button[data-mod=devam]{background:#3b7fd0;box-shadow:0 5px 0 #27589a}#bas button[data-mod=kosu]{background:#e07a3c;box-shadow:0 5px 0 #a9521f}#bas button[data-mod=normal]{background:#7a62c4;box-shadow:0 5px 0 #54408f}
+#bas.gizli{display:none}#bas{background:#12304a70;z-index:5;justify-content:center;padding-bottom:20px}#bas #kapat{background:#3b7fd0;box-shadow:0 5px 0 #27589a;min-height:60px}#bas #bastan{background:#1d4a66;box-shadow:none;min-height:50px;font-size:18px;order:9}#menu{display:none;position:fixed;right:calc(12px + env(safe-area-inset-right));top:calc(62px + env(safe-area-inset-top));z-index:3;border:0;border-radius:14px;padding:9px 14px;font:inherit;font-size:14px;color:#fff;background:#1d4a6699;cursor:pointer}.oyunda #menu{display:block}#ipucu{position:fixed;left:0;right:0;bottom:16%;text-align:center;color:#fff;font-size:22px;text-shadow:0 2px 8px #1d3a5a;pointer-events:none;opacity:0;padding:0 16px}#ipucu.ac{animation:bg 5s ease-out}
+#ipucu .mer{display:none;font-weight:400}.tirman #ipucu .mer{display:inline}.tirman #ipucu .kosu,.tirman #hiz{display:none!important}#bas button[data-mod=tirman]{background:#d8548a;box-shadow:0 5px 0 #9c3160}body.tirman{touch-action:none;cursor:pointer}
+#secim{position:fixed;left:50%;top:22%;transform:translateX(-50%);width:max-content;max-width:90vw;padding:10px 22px;border-radius:18px;background:#1d4a66cc;color:#fff;font-size:26px;text-align:center;pointer-events:none;opacity:0;transition:opacity .25s}#secim small{display:block;font-size:15px;font-weight:400}#secim.ac{opacity:1}
+#yandi{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#12304a80;color:#fff;text-align:center;z-index:4}#yandi.ac{display:flex}#yandi b{font-size:52px}#yandi span{font-size:20px}#yandi button{width:min(280px,80vw);min-height:66px;border:0;border-radius:20px;font:inherit;font-size:23px;color:#fff;background:#e07a3c;cursor:pointer}#yandi button+button{min-height:50px;font-size:18px;background:#1d4a66}#bas button[data-mod=bebek]{background:#3f9a4a;box-shadow:0 5px 0 #2a6d34}
+#hiz{position:fixed;left:22px;bottom:max(18px,env(safe-area-inset-bottom));color:#fff;font-size:17px;text-shadow:0 2px 8px #1d3a5acc;pointer-events:none}#hiz b{font-size:62px;line-height:1;margin-right:6px;font-variant-numeric:tabular-nums}#kombo{position:fixed;right:22px;bottom:max(26px,env(safe-area-inset-bottom));font-size:30px;color:#ffe86a;text-shadow:0 2px 8px #1d3a5acc;pointer-events:none;animation:kz .22s ease-out}@keyframes kz{0%{transform:scale(1.35)}100%{transform:none}}
+#ses{position:fixed;right:14px;top:max(14px,env(safe-area-inset-top));z-index:3;border:0;border-radius:14px;padding:9px 14px;font:inherit;font-size:14px;color:#fff;background:#1d4a6699;cursor:pointer}
+#yildiz{position:fixed;left:18px;top:max(16px,env(safe-area-inset-top));font-size:26px;color:#ffe04a;text-shadow:0 2px 8px #1d3a5acc;pointer-events:none}
+#tikla{display:none;position:fixed;left:50%;top:62%;transform:translateX(-50%);background:#1d4a66cc;color:#fff;padding:10px 18px;border-radius:14px;font-size:17px;pointer-events:none}
+#zip{display:none;position:fixed;right:calc(20px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:116px;height:116px;border-radius:50%;align-items:center;justify-content:center;font-size:24px;color:#fff;background:#e07a3cd0;border:4px solid #ffffffb0;box-sizing:border-box;touch-action:none}#zip.b{background:#ffb347;transform:scale(.93)}
+.dokun.normal #zip{display:flex}.dokun #kombo{right:calc(20px + env(safe-area-inset-right));bottom:calc(156px + env(safe-area-inset-bottom));font-size:24px}.dokun #hiz{bottom:auto;top:calc(74px + env(safe-area-inset-top));left:calc(16px + env(safe-area-inset-left));font-size:13px}.dokun #hiz b{font-size:34px}.dokun #ust{font-size:24px;padding:4px 14px}.dokun #yildiz{left:calc(16px + env(safe-area-inset-left))}.dokun #ses{right:calc(12px + env(safe-area-inset-right))}
+.tel{display:none!important}.dokun .tel{display:block!important}.dokun .pc{display:none!important}
+@media(max-height:480px){#bas{gap:8px;padding-bottom:16px;flex-direction:row;flex-wrap:wrap;align-content:flex-end;justify-content:center}#bas button{width:min(380px,44vw);min-height:58px}#bas small{font-size:13px}#bolum{top:16%}}
+#perde{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .3s}
+</style>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js"}}</script>
+</head><body>
+<div id="ust"><span id="m">0</span> m<small id="rekor"></small></div>
+<div id="tikla">Fareyi yakalamak için ekrana tıkla</div><div id="yildiz"></div><div id="hiz"><b>0</b>km/s</div><div id="kombo"></div><div id="bolum"></div><button id="ses">Ses</button><div id="halka"><i></i></div><div id="zip">Zıpla</div><div id="perde"></div>
+<div id="ipucu"><b class="mer"><span class="tel">Dokun: zıpla. Basılı tutup çek: oraya gider</span><span class="pc">Tıkla: zıpla. Basılı tutup çek: oraya gider</span></b><span class="tel kosu"><i></i>Sağa sola kaydır, yukarı kaydır zıpla</span><span class="pc kosu">A ve D: sağ sol, Boşluk: zıpla</span></div><button id="menu">Menü</button>
+<div id="bas" class="gizli">
+<button id="kapat">Devam et</button>
+<button data-mod="tirman">Merdiven<small class="tel">Göğe tırman. Dokun zıpla, parmağını nereye çekersen oraya gider. Yanmak yok.</small><small class="pc">Göğe tırman. Tıkla zıpla, basılı tutup çek ya da W, A, D. Yanmak yok.</small></button>
+<button data-mod="bebek">Bebek<small>Kedi kendi koşar. Yanmak yok, çarparsa takılıp yavaşlar.</small></button>
+<button data-mod="kosu">Normal<small class="tel">Kendi koşar. Sağa sola kaydır, yukarı kaydırıp zıpla. Çarparsan yanarsın.</small><small class="pc">Kendi koşar. A ve D ile şerit değiştir, Boşluk ile zıpla. Çarparsan yanarsın.</small></button>
+<button id="bastan">En baştan başla</button>
+<button data-mod="normal">Serbest<small class="tel">İstediğin yere git. Sol parmak: koş, Zıpla'yı basılı tut: bunny hop.</small><small class="pc">İstediğin yere git. W ile koş, fareyle dön, Boşluk'u basılı tut: bunny hop.</small></button>
+</div>
+<div id="secim">Yolunu seç<small>Sol, orta ya da sağ şeride geç</small></div>
+<div id="yandi"><b></b><span></span><button>Tekrar</button><button data-menu="1">Menü</button></div>
+<script type="module" src="inis.js?v=12291703"></script>
+</body></html>
