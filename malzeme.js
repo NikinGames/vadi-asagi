@@ -1,7 +1,7 @@
 // Basılan malzemeler. Tepkiler referans videolardan kare kare ölçüldü (referans-videolar/ANALIZ.md).
 // Blok uzayı: üst yüz y=0, genişlik W (x), derinlik D (z). Kedi (px,pz) noktasına basar.
 import * as THREE from 'three';
-import { clamp, mix, ss, rast, boyaM } from './boya.js?v=12291001';
+import { clamp, mix, ss, rast, boyaM } from './boya.js?v=12291159';
 
 const W = 11.2, D = 5.5, PI2 = Math.PI * 2;
 export const MALZEME = {
@@ -10,7 +10,7 @@ export const MALZEME = {
   s: 'çikolatalı çilek', x: 'çikolatalı marshmallow', u: 'karamelli puding', o: 'pankek', t: 'kızarmış ekmek'
 };
 
-export function malzemeKur({ cal, sahne, zemin, sayac, telefon }) {
+export function malzemeKur({ cal, citir, sahne, zemin, sayac, telefon }) {
   const M4 = new THREE.Matrix4(), QT = new THREE.Quaternion(), EU = new THREE.Euler(), A = new THREE.Vector3(), B = new THREE.Vector3(), RK = new THREE.Color();
   const tuval = (w, h, f) => { const c = document.createElement('canvas'); c.width = w; c.height = h; f(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
   /* videolardaki düz, canlı renk: yarısı kendi ışığı */
@@ -123,7 +123,7 @@ export function malzemeKur({ cal, sahne, zemin, sayac, telefon }) {
   const kalemM = (() => { const m = boyaM({ tip: 'duz', vertexColors: true, parlak: .3, side: THREE.DoubleSide }); m.emissive.set('#fff'); m.emissiveIntensity = .06; return m; })(), kutuG = tepsi(14, dm({ color: '#ffd54a' }, .45), 2.6);
 
   /* ses: her malzemenin kendi dizisi (gecikmeler ölçümden) */
-  const SESLER = { mum: () => { cal('catir', 1.3, .82, .02); cal('catir', .8, 1.05, .07); cal('catir', .5, 1.4, .13); }, seker: () => { cal('catir', .8, 1.05, .02); cal('catir', .45, 1.3, .08); cal('ez', .5, 1.1, .03); }, cikolata: () => { cal('catir', 1.2, .6, .06); cal('catir', .8, .75, .125); cal('catir', .6, .7, .2); cal('kup', .35, .6); }, yumus: () => { cal('ez', .9, .8, .01); }, ekmek: () => { cal('catir', .6, 1.3, .01); cal('catir', .35, 1.5, .06); cal('kup', .4, .8); }, jole: () => { cal('ez', .7, .7, .02); cal('bal', .35, 1.3); }, bal: () => { cal('bal', .9, .9); }, kalem: () => { cal('catir', 1.1, 1.05, .01); cal('catir', .5, 1.5, .08); } };
+  const SESLER = { mum: () => { cal('catir', 1.1, .75, .02); cal('kup', .4, .7); citir(8, .38, .55, .95); }, seker: () => { cal('catir', .7, 1, .01); cal('ez', .6, 1.1, .03); citir(11, .34, .38, 1.35); }, cikolata: () => { cal('kup', .5, .55); cal('catir', 1.2, .55, .03); cal('catir', .8, .7, .125); cal('catir', .6, .65, .2); citir(6, .45, .4, .75); }, yumus: () => { cal('ez', 1, .78, .01); cal('ez', .4, 1.2, .09); }, ekmek: () => { cal('kup', .45, .75); citir(14, .3, .4, 1.3); }, jole: () => { cal('ez', .75, .7, .02); cal('bal', .4, 1.25); cal('kup', .3, .5, .1); }, bal: () => { cal('bal', 1, .85); cal('ez', .5, .7, .06); citir(4, .3, .2, .8); }, kalem: () => { cal('catir', 1, 1.05, .01); citir(4, .16, .4, 1.3); } };
 
   const yapG = P(new THREE.SphereGeometry(1, 10, 6).scale(1.15, .1, .42).translate(1.05, 0, 0).rotateZ(.42)), yapM = dm({ color: '#17b35c', parlak: .4 }, .45), yaprakYap = () => { const g = new THREE.Group(); for (let i = 0; i < 5; i++) { const y = mesh(yapG, yapM); y.rotation.y = i * 1.2566; g.add(y); } g.position.set(4.5, -.55, 0); g.rotation.z = -.35; return g; };
   function yap(tip, o, tohum) {
